@@ -23,8 +23,8 @@ services:
     # uvicorn deployment):
     # Replace with your host's Tailscale IP (`tailscale ip -4`) so the app is
     # only reachable from your tailnet, not the LAN or the internet.
-    ports:
-      - "<TAILSCALE_IP>:8000:8000"
+    #ports:
+    #  - "<TAILSCALE_IP>:8000:8000"
 
 volumes:
   steamhtb_data:
