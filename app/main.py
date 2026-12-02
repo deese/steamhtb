@@ -55,10 +55,32 @@ class LoginRequiredMiddleware(BaseHTTPMiddleware):
         return RedirectResponse(url=f"{config.ROOT_PATH}/login?next={path}", status_code=302)
 
 
+class StripRootPathMiddleware:
+    """Drops the STEAMHTB_ROOT_PATH prefix from incoming paths, so the app works whether or not the reverse proxy
+    already stripped it. No-op when the prefix is empty. Pure ASGI: it must run before routing and the login gate."""
+
+    def __init__(self, app, root_path: str):
+        self.app = app
+        self.root_path = root_path
+
+    async def __call__(self, scope, receive, send):
+        if self.root_path and scope["type"] in ("http", "websocket"):
+            path = scope["path"]
+            if path == self.root_path or path.startswith(self.root_path + "/"):
+                scope = dict(scope)
+                scope["path"] = path[len(self.root_path):] or "/"
+                raw = scope.get("raw_path")
+                if raw:
+                    scope["raw_path"] = raw[len(self.root_path.encode()):] or b"/"
+        await self.app(scope, receive, send)
+
+
 app = FastAPI(title="Steam x HowLongToBeat Library", lifespan=lifespan)
 app.add_middleware(LoginRequiredMiddleware)
 # Outermost: the grid is ~3 MB of repetitive HTML, which compresses ~15x.
 app.add_middleware(GZipMiddleware, minimum_size=1024)
+# Added last, so it runs first: the prefix is gone before the login gate and the router see the path.
+app.add_middleware(StripRootPathMiddleware, root_path=config.ROOT_PATH)
 app.mount("/static", StaticFiles(directory=BASE_DIR / "app" / "static"), name="static")
 app.include_router(admin_router)
 app.include_router(steamguess_router)
