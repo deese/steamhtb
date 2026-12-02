@@ -1,5 +1,7 @@
 'use strict';
 
+const BASE_PATH = window.BASE_PATH || '';
+
 const app = document.getElementById('sg-app');
 const countInput = document.getElementById('sg-count');
 const colsInput = document.getElementById('sg-cols');
@@ -106,28 +108,28 @@ const tagPicker = createPicker({
 
 async function loadGenres() {
   try {
-    const res = await fetch('/steamguess/api/genres');
+    const res = await fetch(BASE_PATH + '/steamguess/api/genres');
     genrePicker.load(await res.json());
   } catch (_) {}
 }
 
 async function loadRatings() {
   try {
-    const res = await fetch('/steamguess/api/ratings');
+    const res = await fetch(BASE_PATH + '/steamguess/api/ratings');
     ratingPicker.load(await res.json());
   } catch (_) {}
 }
 
 async function loadDurations() {
   try {
-    const res = await fetch('/steamguess/api/durations');
+    const res = await fetch(BASE_PATH + '/steamguess/api/durations');
     durationPicker.load(await res.json());
   } catch (_) {}
 }
 
 async function loadTags() {
   try {
-    const res = await fetch('/steamguess/api/tags');
+    const res = await fetch(BASE_PATH + '/steamguess/api/tags');
     tagPicker.load(await res.json());
   } catch (_) {}
 }
@@ -175,7 +177,7 @@ async function fetchRoll(count, maxHours) {
   if (ratings.length) params.set('ratings', ratings.join(','));
   if (durations.length) params.set('durations', durations.join(','));
   if (tags.length) params.set('tags', tags.join(','));
-  const res = await fetch('/steamguess/api/roll?' + params.toString());
+  const res = await fetch(BASE_PATH + '/steamguess/api/roll?' + params.toString());
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Error desconocido');
   return data;

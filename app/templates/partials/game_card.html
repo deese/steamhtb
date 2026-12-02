@@ -90,8 +90,8 @@
 
     <div class="mt-auto pt-3 flex gap-1.5">
       {# hx-target/hx-swap are inherited from the card root: the response replaces the whole card. #}
-      <button class="st-btn{{ ' on-finished' if game.play_status == 'finished' }}" hx-post="/games/{{ game.appid }}/status/{{ 'clear' if game.play_status == 'finished' else 'finished' }}">✔ Terminado</button>
-      <button class="st-btn{{ ' on-abandoned' if game.play_status == 'abandoned' }}" hx-post="/games/{{ game.appid }}/status/{{ 'clear' if game.play_status == 'abandoned' else 'abandoned' }}">✖ Abandonado</button>
+      <button class="st-btn{{ ' on-finished' if game.play_status == 'finished' }}" hx-post="{{ base_path }}/games/{{ game.appid }}/status/{{ 'clear' if game.play_status == 'finished' else 'finished' }}">✔ Terminado</button>
+      <button class="st-btn{{ ' on-abandoned' if game.play_status == 'abandoned' }}" hx-post="{{ base_path }}/games/{{ game.appid }}/status/{{ 'clear' if game.play_status == 'abandoned' else 'abandoned' }}">✖ Abandonado</button>
     </div>
   </div>
 </div>

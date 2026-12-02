@@ -10,7 +10,7 @@
       <h1 class="text-xl font-bold text-white tracking-tight">Admin · mapeo manual</h1>
       <p class="text-sm text-slate-400 mt-0.5">Resolver juegos que el emparejado automático no pudo mapear.</p>
     </div>
-    <a href="/" class="text-sm text-steam-accent hover:underline">← Volver a la librería</a>
+    <a href="{{ base_path }}/" class="text-sm text-steam-accent hover:underline">← Volver a la librería</a>
   </div>
 
   <section class="mb-10">
@@ -24,7 +24,7 @@
       name="q"
       placeholder="Buscar juego por nombre…"
       autocomplete="off"
-      hx-get="/admin/hltb/game-search"
+      hx-get="{{ base_path }}/admin/hltb/game-search"
       hx-target="#hltb-game-search-results"
       hx-swap="innerHTML"
       hx-trigger="keyup changed delay:400ms"
@@ -41,7 +41,7 @@
       </h2>
       <div class="flex items-center gap-3">
         <button
-          hx-post="/admin/hltb/retry-all"
+          hx-post="{{ base_path }}/admin/hltb/retry-all"
           hx-target="#hltb-retry-status"
           hx-swap="outerHTML"
           class="text-xs px-2.5 py-1.5 rounded border border-steam-line hover:border-steam-accent hover:text-steam-accent transition"
@@ -56,7 +56,7 @@
       Bastantes fallan solo por un fallo de red puntual durante la sync original, no porque no existan
       en HowLongToBeat — esto suele resolver una buena parte sin tener que buscarlos a mano.
     </p>
-    <div class="space-y-2" id="missing-hltb-list" hx-get="/admin/hltb/missing-list" hx-trigger="hltbListUpdated from:body" hx-swap="innerHTML">
+    <div class="space-y-2" id="missing-hltb-list" hx-get="{{ base_path }}/admin/hltb/missing-list" hx-trigger="hltbListUpdated from:body" hx-swap="innerHTML">
       {% for game in missing_hltb %}
         {% include "partials/admin_hltb_unmatched_row.html" %}
       {% else %}
@@ -126,7 +126,7 @@
       </h2>
       <div class="flex items-center gap-3">
         <button
-          hx-post="/admin/steamspy/retry-all"
+          hx-post="{{ base_path }}/admin/steamspy/retry-all"
           hx-target="#steamspy-retry-status"
           hx-swap="outerHTML"
           class="text-xs px-2.5 py-1.5 rounded border border-steam-line hover:border-steam-accent hover:text-steam-accent transition"
@@ -146,7 +146,7 @@
     <div
       class="space-y-2"
       id="missing-steamspy-list"
-      hx-get="/admin/steamspy/missing-list"
+      hx-get="{{ base_path }}/admin/steamspy/missing-list"
       hx-trigger="steamspyListUpdated from:body"
       hx-swap="innerHTML"
     >

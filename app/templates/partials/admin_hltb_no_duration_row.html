@@ -11,7 +11,7 @@
     {% endif %}
   </div>
   <button
-    hx-post="/admin/hltb/recheck"
+    hx-post="{{ base_path }}/admin/hltb/recheck"
     hx-vals='{"appid": {{ game.appid }}}'
     hx-target="#hltb-nodur-row-{{ game.appid }}"
     hx-swap="outerHTML"

@@ -52,7 +52,7 @@ class LoginRequiredMiddleware(BaseHTTPMiddleware):
             return await call_next(request)
         if auth.verify_session_cookie(request.cookies.get(auth.COOKIE_NAME)):
             return await call_next(request)
-        return RedirectResponse(url=f"/login?next={path}", status_code=302)
+        return RedirectResponse(url=f"{config.ROOT_PATH}/login?next={path}", status_code=302)
 
 
 app = FastAPI(title="Steam x HowLongToBeat Library", lifespan=lifespan)
@@ -66,6 +66,7 @@ templates = Jinja2Templates(directory=BASE_DIR / "app" / "templates")
 
 for _templates in (templates, admin_templates, steamguess_templates):
     _templates.env.globals["login_enabled"] = config.LOGIN_ENABLED
+    _templates.env.globals["base_path"] = config.ROOT_PATH
 
 
 def format_count(n: int | None) -> str:
@@ -249,7 +250,8 @@ async def login_submit(request: Request):
             {"next": next_url, "error": "Contraseña incorrecta"},
             status_code=401,
         )
-    response = RedirectResponse(url=next_url, status_code=302)
+    # next_url is a path as the app sees it (prefix already stripped by the proxy): put the prefix back
+    response = RedirectResponse(url=f"{config.ROOT_PATH}{next_url}", status_code=302)
     response.set_cookie(
         auth.COOKIE_NAME,
         auth.create_session_cookie(),
@@ -257,12 +259,13 @@ async def login_submit(request: Request):
         httponly=True,
         samesite="lax",
         secure=config.COOKIE_SECURE,
+        path=config.ROOT_PATH or "/",
     )
     return response
 
 
 @app.post("/logout")
 async def logout():
-    response = RedirectResponse(url="/login", status_code=302)
-    response.delete_cookie(auth.COOKIE_NAME)
+    response = RedirectResponse(url=f"{config.ROOT_PATH}/login", status_code=302)
+    response.delete_cookie(auth.COOKIE_NAME, path=config.ROOT_PATH or "/")
     return response

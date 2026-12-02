@@ -6,6 +6,8 @@ services:
     environment:
       STEAM_API_KEY: ${STEAM_API_KEY}
       STEAM_ID: ${STEAM_ID}
+      # Serve under a path (e.g. /steamhtb) behind NPM, which must strip that prefix before forwarding. Empty = root.
+      STEAMHTB_ROOT_PATH: ${STEAMHTB_ROOT_PATH:-}
       # Behind NPM (a real domain, reachable beyond your own Tailscale) you
       # likely want the login gate on — set these two and uncomment:
       # STEAMHTB_LOGIN: "true"

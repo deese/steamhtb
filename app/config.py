@@ -29,6 +29,11 @@ COOKIE_SECURE = os.getenv("STEAMHTB_COOKIE_SECURE", "").strip().lower() in ("1",
 # How long a login session cookie lasts before you need to log in again.
 SESSION_DAYS = int(os.getenv("STEAMHTB_SESSION_DAYS", "180"))
 
+# Optional URL prefix when the app is served under a path (e.g. /steamhtb behind a reverse proxy that strips it
+# before forwarding). Empty by default, so URLs are unchanged. Normalized to "" or "/prefix" (no trailing slash).
+ROOT_PATH = os.getenv("STEAMHTB_ROOT_PATH", "").strip().strip("/")
+ROOT_PATH = f"/{ROOT_PATH}" if ROOT_PATH else ""
+
 if LOGIN_ENABLED and not LOGIN_PASSWORD:
     raise RuntimeError(
         "STEAMHTB_LOGIN está activado pero falta STEAMHTB_LOGIN_PASSWORD en el entorno."

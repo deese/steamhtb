@@ -10,7 +10,7 @@
     </div>
     <div class="flex gap-2 shrink-0">
       <button
-        hx-post="/admin/hltb/confirm"
+        hx-post="{{ base_path }}/admin/hltb/confirm"
         hx-vals='{"appid": {{ game.appid }}}'
         hx-target="#hltb-row-{{ game.appid }}"
         hx-swap="delete"
@@ -26,7 +26,7 @@
         <span x-text="open ? 'Cerrar' : 'Corregir'"></span>
       </button>
       <button
-        hx-post="/admin/hltb/unavailable"
+        hx-post="{{ base_path }}/admin/hltb/unavailable"
         hx-vals='{"appid": {{ game.appid }}, "value": "true"}'
         hx-target="#hltb-row-{{ game.appid }}"
         hx-swap="delete"
@@ -44,7 +44,7 @@
       name="q"
       x-ref="hltbQuery_{{ game.appid }}"
       value="{{ game.name }}"
-      hx-get="/admin/hltb/search"
+      hx-get="{{ base_path }}/admin/hltb/search"
       hx-vals='{"appid": {{ game.appid }}}'
       hx-target="#hltb-results-{{ game.appid }}"
       hx-swap="innerHTML"

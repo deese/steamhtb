@@ -5,7 +5,7 @@
     <p class="text-xs text-slate-500">{{ "%.0f"|format(game.playtime_minutes / 60) }}h jugadas en Steam</p>
   </div>
   <button
-    hx-post="/admin/hltb/unavailable"
+    hx-post="{{ base_path }}/admin/hltb/unavailable"
     hx-vals='{"appid": {{ game.appid }}, "value": "false"}'
     hx-target="#hltb-unavail-row-{{ game.appid }}"
     hx-swap="delete"

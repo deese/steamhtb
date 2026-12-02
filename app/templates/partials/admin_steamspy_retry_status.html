@@ -1,6 +1,6 @@
 <div
   id="steamspy-retry-status"
-  {% if retry_status.state == "running" %}hx-get="/admin/steamspy/retry-all/status" hx-trigger="every 1.5s" hx-swap="outerHTML"{% endif %}
+  {% if retry_status.state == "running" %}hx-get="{{ base_path }}/admin/steamspy/retry-all/status" hx-trigger="every 1.5s" hx-swap="outerHTML"{% endif %}
   class="text-sm"
 >
   {% if retry_status.state == "running" %}

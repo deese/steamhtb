@@ -9,7 +9,7 @@
     {% endif %}
   </div>
   <button
-    hx-post="/admin/steamspy/retry"
+    hx-post="{{ base_path }}/admin/steamspy/retry"
     hx-vals='{"appid": {{ game.appid }}}'
     hx-target="#steamspy-row-{{ game.appid }}"
     hx-swap="outerHTML"

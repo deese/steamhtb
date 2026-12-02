@@ -9,7 +9,7 @@
     try {
       if (!location.search) {
         var saved = localStorage.getItem(KEY);
-        if (saved) location.replace("/" + saved);
+        if (saved) location.replace(location.pathname + saved);
       }
     } catch (e) {}
     document.addEventListener("htmx:pushedIntoHistory", function (evt) {
@@ -36,13 +36,13 @@
 
       <div class="flex items-center gap-3 flex-wrap">
         <a
-          href="/steamguess"
+          href="{{ base_path }}/steamguess"
           class="px-3 py-1.5 text-sm font-medium rounded border border-steam-line text-slate-300 hover:border-steam-accent hover:text-steam-accent transition"
         >
           🎲 Steamguess
         </a>
         <a
-          href="/admin"
+          href="{{ base_path }}/admin"
           class="px-3 py-1.5 text-sm font-medium rounded border border-steam-line text-slate-300 hover:border-steam-accent hover:text-steam-accent transition inline-flex items-center gap-1.5"
         >
           Admin
@@ -51,7 +51,7 @@
           {% endif %}
         </a>
         <button
-          hx-post="/sync"
+          hx-post="{{ base_path }}/sync"
           hx-target="#sync-status"
           hx-swap="innerHTML"
           {% if not configured %}disabled{% endif %}
@@ -60,7 +60,7 @@
           Sincronizar nuevos
         </button>
         <button
-          hx-post="/sync?force=true"
+          hx-post="{{ base_path }}/sync?force=true"
           hx-target="#sync-status"
           hx-swap="innerHTML"
           hx-confirm="Esto va a re-descargar los datos de TODA tu librería (Steam, SteamSpy y HowLongToBeat) y puede tardar varios minutos. ¿Continuar?"
@@ -134,7 +134,7 @@
       <form
         id="filters"
         x-ref="filters"
-        hx-get="/games"
+        hx-get="{{ base_path }}/games"
         hx-target="#game-grid"
         hx-swap="innerHTML"
         hx-trigger="input changed delay:400ms from:#q, change"
@@ -282,7 +282,7 @@
       <div id="grid-loading" class="htmx-indicator text-sm text-steam-accent mb-3">Cargando…</div>
       <div
         id="game-grid"
-        hx-get="/games"
+        hx-get="{{ base_path }}/games"
         hx-trigger="gamesUpdated from:body"
         hx-include="#filters"
         hx-swap="innerHTML"

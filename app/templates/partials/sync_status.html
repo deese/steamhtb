@@ -1,5 +1,5 @@
 <div
-  {% if status.state == "running" %}hx-get="/sync/status" hx-trigger="every 1.5s" hx-swap="outerHTML"{% endif %}
+  {% if status.state == "running" %}hx-get="{{ base_path }}/sync/status" hx-trigger="every 1.5s" hx-swap="outerHTML"{% endif %}
   class="text-sm min-w-[180px]"
 >
   {% if status.state == "running" %}
